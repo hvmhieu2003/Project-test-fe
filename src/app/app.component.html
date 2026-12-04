@@ -1,0 +1,241 @@
+<p-toast></p-toast>
+
+<div class="page-wrapper">
+  <h1 class="page-title">Quản lý danh mục dự án</h1>
+
+  <div class="card-container">
+    <form [formGroup]="formSearch" (ngSubmit)="search()" class="toolbar-row">
+      <input
+        type="text"
+        pInputText
+        class="keyword-input"
+        formControlName="keyword"
+        placeholder="Từ khóa"
+        aria-label="Tìm kiếm dự án"
+      />
+      <button
+        type="submit"
+        pButton
+        icon="pi pi-search"
+        class="icon-btn"
+        pTooltip="Tìm kiếm"
+        tooltipPosition="top"
+        aria-label="Tìm kiếm"
+      ></button>
+      <button
+        type="button"
+        pButton
+        icon="pi pi-plus"
+        class="icon-btn"
+        pTooltip="Thêm mới"
+        tooltipPosition="top"
+        aria-label="Thêm mới"
+        (click)="openAdd()"
+      ></button>
+    </form>
+
+    <p-table
+      [value]="displayedRows"
+      [loading]="loading"
+      [rowHover]="true"
+      responsiveLayout="scroll"
+      styleClass="project-table"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="col-stt">STT</th>
+          <th>
+            <div class="th-content">
+              <button type="button" class="th-sort-btn" (click)="toggleSort('projectCode')">
+                <span>Mã dự án</span>
+                <svg class="sort-svg" [class.active]="sortField === 'projectCode'" width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.2773 10.6797C15.1545 10.6912 15.593 11.7463 14.9824 12.376L10.749 16.7393C10.3489 17.1515 9.68491 17.1425 9.2959 16.7197L5.17969 12.2471C4.58568 11.6015 5.05151 10.5578 5.92871 10.5693L14.2773 10.6797ZM9.27344 3.2666C9.66804 2.84893 10.3329 2.84893 10.7275 3.2666L14.9023 7.68457C15.5047 8.3222 15.0529 9.37185 14.1758 9.37207H5.82617C4.9489 9.37207 4.49715 8.32226 5.09961 7.68457L9.27344 3.2666Z" fill="#005BAA"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="th-filter-btn"
+                [class.filtered]="isCodeFilterActive"
+                pTooltip="Lọc mã dự án"
+                tooltipPosition="top"
+                (click)="openCodeFilter($event, codeFilterPanel)"
+              >
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 4.5C3 3.94772 3.44772 3.5 4 3.5H16C16.5523 3.5 17 3.94772 17 4.5C17 4.7897 16.8743 5.06511 16.6556 5.25505L12 9.3V15.2C12 15.5567 11.8099 15.8863 11.5011 16.0648L9.50108 17.221C8.83442 17.6064 8 17.1253 8 16.3554V9.3L3.34442 5.25505C3.12572 5.06511 3 4.7897 3 4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </th>
+          <th>
+            <button type="button" class="th-sort-btn" (click)="toggleSort('projectName')">
+              <span>Tên dự án</span>
+              <svg class="sort-svg" [class.active]="sortField === 'projectName'" width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.2773 10.6797C15.1545 10.6912 15.593 11.7463 14.9824 12.376L10.749 16.7393C10.3489 17.1515 9.68491 17.1425 9.2959 16.7197L5.17969 12.2471C4.58568 11.6015 5.05151 10.5578 5.92871 10.5693L14.2773 10.6797ZM9.27344 3.2666C9.66804 2.84893 10.3329 2.84893 10.7275 3.2666L14.9023 7.68457C15.5047 8.3222 15.0529 9.37185 14.1758 9.37207H5.82617C4.9489 9.37207 4.49715 8.32226 5.09961 7.68457L9.27344 3.2666Z" fill="#005BAA"/>
+              </svg>
+            </button>
+          </th>
+          <th>
+            <button type="button" class="th-sort-btn" (click)="toggleSort('projectType')">
+              <span>Loại dự án</span>
+              <svg class="sort-svg" [class.active]="sortField === 'projectType'" width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.2773 10.6797C15.1545 10.6912 15.593 11.7463 14.9824 12.376L10.749 16.7393C10.3489 17.1515 9.68491 17.1425 9.2959 16.7197L5.17969 12.2471C4.58568 11.6015 5.05151 10.5578 5.92871 10.5693L14.2773 10.6797ZM9.27344 3.2666C9.66804 2.84893 10.3329 2.84893 10.7275 3.2666L14.9023 7.68457C15.5047 8.3222 15.0529 9.37185 14.1758 9.37207H5.82617C4.9489 9.37207 4.49715 8.32226 5.09961 7.68457L9.27344 3.2666Z" fill="#005BAA"/>
+              </svg>
+            </button>
+          </th>
+          <th class="col-action">Tác vụ</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row let-rowIndex="rowIndex">
+        <tr>
+          <td class="col-stt">{{ (currentPage - 1) * pageSize + rowIndex + 1 }}</td>
+          <td>{{ row.projectCode }}</td>
+          <td>{{ row.projectName }}</td>
+          <td>{{ row.projectType }}</td>
+          <td class="col-action">
+            <div class="action-group">
+              <button
+                type="button"
+                class="action-btn-svg"
+                pTooltip="Cập nhật"
+                tooltipPosition="top"
+                aria-label="Cập nhật"
+                (click)="openEdit(row)"
+              >
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="0.5" y="0.5" width="29" height="29" rx="5.5" fill="white" stroke="#005BAA"/>
+                  <path d="M16.95 9.85L20.15 13.05M18.45 8.35C18.88 7.92 19.46 7.68 20.07 7.68C20.68 7.68 21.26 7.92 21.69 8.35C22.12 8.78 22.36 9.36 22.36 9.97C22.36 10.58 22.12 11.16 21.69 11.59L12.1 21.18L8 22L8.82 17.9L18.45 8.35Z" stroke="#005BAA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="action-btn-svg"
+                pTooltip="Xóa"
+                tooltipPosition="top"
+                aria-label="Xóa"
+                (click)="confirmDelete(row)"
+              >
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="30" height="30" rx="6" fill="#005BAA"/>
+                  <path d="M13.7604 10.0792H16.9536C16.9536 9.65164 16.7854 9.24163 16.486 8.93933C16.1866 8.63702 15.7805 8.46719 15.357 8.46719C14.9336 8.46719 14.5275 8.63702 14.2281 8.93933C13.9287 9.24163 13.7604 9.65164 13.7604 10.0792ZM12.8025 10.0792C12.8025 9.39513 13.0716 8.73911 13.5507 8.25542C14.0298 7.77173 14.6795 7.5 15.357 7.5C16.0345 7.5 16.6843 7.77173 17.1634 8.25542C17.6424 8.73911 17.9116 9.39513 17.9116 10.0792H21.9031C22.0301 10.0792 22.1519 10.1301 22.2417 10.2208C22.3316 10.3115 22.382 10.4345 22.382 10.5628C22.382 10.691 22.3316 10.814 22.2417 10.9047C22.1519 10.9954 22.0301 11.0464 21.9031 11.0464H21.0664L20.2892 20.4622C20.2327 21.1472 19.9232 21.7857 19.4223 22.2512C18.9213 22.7166 18.2654 22.9749 17.5846 22.975H13.1295C12.4487 22.9749 11.7928 22.7166 11.2918 22.2512C10.7908 21.7857 10.4814 21.1472 10.4248 20.4622L9.64762 11.0464H8.81101C8.68398 11.0464 8.56215 10.9954 8.47232 10.9047C8.38249 10.814 8.33203 10.691 8.33203 10.5628C8.33203 10.4345 8.38249 10.3115 8.47232 10.2208C8.56215 10.1301 8.68398 10.0792 8.81101 10.0792H12.8025ZM11.3796 20.3816C11.4161 20.8249 11.6163 21.2381 11.9404 21.5393C12.2645 21.8405 12.6889 22.0077 13.1295 22.0078H17.5846C18.0251 22.0077 18.4495 21.8405 18.7736 21.5393C19.0978 21.2381 19.2979 20.8249 19.3345 20.3816L20.1059 11.0464H10.6088L11.3796 20.3816ZM13.9201 13.3031C14.0471 13.3031 14.169 13.3541 14.2588 13.4448C14.3486 13.5355 14.3991 13.6585 14.3991 13.7867V19.2674C14.3991 19.3957 14.3486 19.5187 14.2588 19.6094C14.169 19.7001 14.0471 19.751 13.9201 19.751C13.7931 19.751 13.6712 19.7001 13.5814 19.6094C13.4916 19.5187 13.4411 19.3957 13.4411 19.2674V13.7867C13.4411 13.6585 13.4916 13.5355 13.5814 13.4448C13.6712 13.3541 13.7931 13.3031 13.9201 13.3031ZM17.2729 13.7867C17.2729 13.6585 17.2225 13.5355 17.1327 13.4448C17.0428 13.3541 16.921 13.3031 16.794 13.3031C16.6669 13.3031 16.5451 13.3541 16.4553 13.4448C16.3654 13.5355 16.315 13.6585 16.315 13.7867V19.2674C16.315 19.3957 16.3654 19.5187 16.4553 19.6094C16.5451 19.7001 16.6669 19.751 16.794 19.751C16.921 19.751 17.0428 19.7001 17.1327 19.6094C17.2225 19.5187 17.2729 19.3957 17.2729 19.2674V13.7867Z" fill="white"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="summary">
+        <div class="table-summary">
+          Tổng số bản ghi: {{ filteredRows.length | number: '1.0-0' }}
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="5" class="empty-cell">Không có dữ liệu</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <div class="paginator-bar" *ngIf="filteredRows.length > 0">
+    <button
+      type="button"
+      class="page-nav-btn"
+      [disabled]="currentPage <= 1"
+      (click)="prevPage()"
+      aria-label="Trang trước"
+    >
+      <i class="pi pi-chevron-left"></i>
+    </button>
+
+    <p-dropdown
+      [options]="pageOptions"
+      [(ngModel)]="currentPage"
+      (onChange)="onPageChange($event.value)"
+      optionLabel="label"
+      optionValue="value"
+      styleClass="page-select"
+    ></p-dropdown>
+
+    <span class="page-total">trên {{ totalPages }}</span>
+
+    <button
+      type="button"
+      class="page-nav-btn"
+      [disabled]="currentPage >= totalPages"
+      (click)="nextPage()"
+      aria-label="Trang sau"
+    >
+      <i class="pi pi-chevron-right"></i>
+    </button>
+  </div>
+</div>
+
+<p-overlayPanel #codeFilterPanel styleClass="code-filter-panel">
+  <div class="filter-popover">
+    <div class="filter-search-row">
+      <input
+        type="text"
+        pInputText
+        [(ngModel)]="filterSearchText"
+        placeholder="Tìm mã dự án..."
+        class="filter-search-input"
+      />
+    </div>
+
+    <div class="filter-select-all">
+      <button type="button" class="link-btn" (click)="toggleSelectAllDraft()">
+        Chọn / Bỏ chọn tất cả
+      </button>
+    </div>
+
+    <div class="filter-list">
+      <label class="filter-option" *ngFor="let code of filteredCodeOptions">
+        <p-checkbox
+          [value]="code"
+          [(ngModel)]="draftSelectedCodes"
+        ></p-checkbox>
+        <span>{{ code }}</span>
+      </label>
+      <div class="filter-empty" *ngIf="filteredCodeOptions.length === 0">
+        Không tìm thấy mã phù hợp
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" class="btn-filter-clear" (click)="clearCodeFilter(codeFilterPanel)">
+        Xóa lọc
+      </button>
+      <button type="button" class="btn-filter-apply" (click)="applyCodeFilter(codeFilterPanel)">
+        Áp dụng
+      </button>
+    </div>
+  </div>
+</p-overlayPanel>
+
+<app-project-form-dialog
+  [visible]="dialogVisible"
+  [mode]="dialogMode"
+  [project]="selectedProject"
+  [saving]="saving"
+  (closeDialog)="closeDialog()"
+  (submitForm)="handleSubmit($event)"
+></app-project-form-dialog>
+
+<p-confirmDialog
+  styleClass="project-confirm-dialog"
+  [style]="{ width: '560px', maxWidth: '95vw' }"
+>
+  <ng-template pTemplate="message" let-message>
+    <div class="confirm-body">
+      <div class="confirm-text-group">
+        <div class="confirm-question">{{ message.message }}</div>
+        <ul class="confirm-item-list" *ngIf="confirmDeleteCode">
+          <li>{{ confirmDeleteCode }}</li>
+        </ul>
+      </div>
+    </div>
+  </ng-template>
+</p-confirmDialog>

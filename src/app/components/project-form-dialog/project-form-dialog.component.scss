@@ -1,0 +1,145 @@
+.section-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.field-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-box {
+  ::ng-deep .p-inputtext,
+  ::ng-deep .p-dropdown {
+    width: 100%;
+    background-color: #f3f5f8;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    min-height: 42px;
+    font-size: 13px;
+    color: #1e293b;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  ::ng-deep .p-inputtext {
+    padding: 10px 14px;
+
+    &:focus {
+      background-color: #ffffff;
+      border-color: #005baa;
+      box-shadow: 0 0 0 2px rgba(0, 91, 170, 0.12);
+    }
+  }
+
+  ::ng-deep .p-dropdown:not(.p-disabled).p-focus {
+    background-color: #ffffff;
+    border-color: #005baa;
+    box-shadow: 0 0 0 2px rgba(0, 91, 170, 0.12);
+  }
+
+  ::ng-deep .p-dropdown-label {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  padding-left: 4px;
+}
+
+.dialog-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancel,
+.btn-save {
+  min-width: 96px;
+  height: 38px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-cancel {
+  background-color: #ffffff;
+  color: #005baa;
+  border: 1px solid #005baa;
+
+  &:hover:not(:disabled) {
+    background-color: #f0f7ff;
+  }
+}
+
+.btn-save {
+  background-color: #005baa;
+  color: #ffffff;
+  border: 1px solid #005baa;
+
+  &:hover:not(:disabled) {
+    background-color: #00488a;
+    border-color: #00488a;
+  }
+}
+
+:host ::ng-deep .project-dialog {
+  border-radius: 10px;
+  overflow: hidden;
+
+  .p-dialog-header {
+    background-color: #005baa;
+    color: #ffffff;
+    padding: 14px 20px;
+
+    .p-dialog-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .p-dialog-header-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #1e293b;
+      transition: background-color 0.15s ease;
+
+      &:hover {
+        background-color: #e2e8f0;
+      }
+
+      .p-icon {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+
+  .p-dialog-content {
+    padding: 16px 24px 20px;
+  }
+
+  .p-dialog-footer {
+    padding: 8px 24px 20px;
+    border-top: none;
+  }
+}
